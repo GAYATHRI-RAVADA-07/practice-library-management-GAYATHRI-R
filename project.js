@@ -29,6 +29,13 @@ class Book extends LibraryItem{
         this.author = author;
         this.genre = genre;
     }
+
+    getDetails() {
+        return `Book: ${this.title} by ${this.author}, Genre:${this.genre}`;
+                                                            
+    }
+        
+
 }
 
 class DVD extends LibraryItem{
@@ -39,7 +46,11 @@ class DVD extends LibraryItem{
     }
 
      getDuration() {
-        return `${this.duration} minutes`;
+        return `${this.title} is ${this.duration} minutes long.`;
+    }
+
+    getDetails(){
+        return `DVD: ${this.title}, Directed by ${this.director},Duration: ${this.duration} minutes`;
     }
 }
 
@@ -48,6 +59,11 @@ class Magazine extends LibraryItem{
         super(title,id,isAvailable);
         this.issueNumber = issueNumber;
         this.publisher = publisher;
+    }
+
+    getDetails(){
+        return `Magazine: ${this.title}, Issue: ${this.issueNumber},Published by ${this.publisher}`;
+
     }
 }
 
@@ -76,16 +92,19 @@ const magazine1 = new Magazine(
 );
 
 console.log(book1.checkOut());
+
 console.log(book1.getStatus());
 
 console.log(book1.returnItem());
+
 console.log(book1.getStatus());
 
-console.log(book1.author);
-console.log(book1.genre);
+console.log(book1.getDetails());
 
-console.log(dvd1.director);
+
+console.log(dvd1.getDetails());
+
 console.log(dvd1.getDuration());
 
-console.log(magazine1.issueNumber);
-console.log(magazine1.publisher);
+console.log(magazine1.getDetails());
+
